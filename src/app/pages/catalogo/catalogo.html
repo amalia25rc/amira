@@ -4,4 +4,10 @@
 </section>
 
 <h2 class="mt-4">Catálogo</h2>
-<p>Aquí aparecerán las prendas.</p>
+<p>Prendas guardadas en IndexedDB: {{ prendas().length }}</p>
+
+<ul>
+  @for (prenda of prendas(); track prenda.id) {
+    <li>{{ prenda.nombre }}: {{ prenda.precio }} Bs. ({{ prenda.stock }} en stock)</li>
+  }
+</ul>
