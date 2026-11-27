@@ -1,1 +1,37 @@
 /* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --amira-guindo: #450809;
+  --amira-dorado: #D6A21E;
+  --amira-camel: #DCC7AC;
+}
+
+body {
+  background-color: var(--amira-camel);
+  color: var(--amira-guindo);
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+  color: var(--amira-guindo);
+}
+
+/* Botón principal de AMIRA */
+.btn-amira {
+  background-color: var(--amira-guindo);
+  color: var(--amira-dorado);
+  border: 2px solid var(--amira-guindo);
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.btn-amira:hover {
+  background-color: var(--amira-dorado);
+  color: var(--amira-guindo);
+  border-color: var(--amira-dorado);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(69, 8, 9, 0.25);
+}
