@@ -1,0 +1,46 @@
+/* Menú */
+.navbar-amira {
+  background-color: var(--amira-guindo);
+  border-bottom: 3px solid var(--amira-dorado);
+}
+
+.navbar-amira .marca {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  color: var(--amira-dorado);
+}
+
+.navbar-amira .nav-link {
+  color: var(--amira-camel);
+  transition: color 0.2s ease;
+}
+
+.navbar-amira .nav-link:hover,
+.navbar-amira .nav-link.activo {
+  color: var(--amira-dorado);
+}
+
+.navbar-amira .nav-link.activo {
+  border-bottom: 2px solid var(--amira-dorado);
+}
+
+/* Banner */
+.hero-amira {
+  background-color: var(--amira-guindo);
+  color: var(--amira-camel);
+  border-radius: 1rem;
+  padding: 3rem 1.5rem;
+  border: 2px solid var(--amira-dorado);
+}
+
+.hero-amira h1 {
+  color: var(--amira-dorado);
+}
+
+/* Pie de página */
+.pie-amira {
+  background-color: var(--amira-guindo);
+  color: var(--amira-camel);
+  border-top: 3px solid var(--amira-dorado);
+}

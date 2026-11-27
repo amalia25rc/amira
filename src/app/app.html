@@ -1,5 +1,31 @@
-<div class="container py-5 text-center">
-  <h1 class="display-3 fw-bold">AMIRA</h1>
-  <p>Boutique de moda</p>
-  <button class="btn btn-amira px-4">Botón de prueba</button>
-</div>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-amira sticky-top">
+  <div class="container">
+    <a class="navbar-brand marca" routerLink="/catalogo" (click)="cerrarMenu()">AMIRA</a>
+
+    <button class="navbar-toggler" type="button" aria-label="Abrir menú" (click)="alternarMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuAbierto">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/catalogo" routerLinkActive="activo" (click)="cerrarMenu()">Catálogo</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/nuevo-pedido" routerLinkActive="activo" (click)="cerrarMenu()">Nuevo pedido</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/pedidos" routerLinkActive="activo" (click)="cerrarMenu()">Pedidos</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+  <router-outlet />
+</main>
+
+<footer class="pie-amira text-center py-3">
+  AMIRA · Boutique de moda · {{ anio }}
+</footer>
