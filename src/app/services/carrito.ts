@@ -47,4 +47,13 @@ export class Carrito {
     }
     return null;
   }
+    quitar(prendaId: number, talla: string) {
+    this.items.update(lista =>
+      lista.filter(item => !(item.prendaId === prendaId && item.talla === talla))
+    );
+  }
+
+  vaciar() {
+    this.items.set([]);
+  }
 }

@@ -1,0 +1,22 @@
+.estado {
+  display: inline-block;
+  padding: 0.3rem 0.85rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estado-pendiente {
+  background-color: var(--amira-dorado);
+  color: var(--amira-guindo);
+}
+
+.estado-entregado {
+  background-color: var(--amira-guindo);
+  color: var(--amira-dorado);
+}
+
+.estado-cancelado {
+  background-color: #8a7f78;
+  color: #ffffff;
+}

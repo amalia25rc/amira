@@ -1,2 +1,77 @@
-<h2>Historial de pedidos</h2>
-<p>Aquí aparecerán los pedidos guardados.</p>
+<h2 class="mb-3">Historial de pedidos</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="resumen">
+      <span class="resumen-numero">{{ pendientes() }}</span>
+      <span>Pendientes</span>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="resumen">
+      <span class="resumen-numero">{{ entregados() }}</span>
+      <span>Entregados</span>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="resumen">
+      <span class="resumen-numero">{{ cancelados() }}</span>
+      <span>Cancelados</span>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="resumen">
+      <span class="resumen-numero">{{ ventas() | currency:'BOB':'Bs. ' }}</span>
+      <span>Ventas (sin cancelados)</span>
+    </div>
+  </div>
+</div>
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  @for (e of estados; track e) {
+    <button type="button" class="btn btn-sm btn-filtro"
+            [class.activo]="filtro() === e"
+            (click)="filtro.set(e)">
+      {{ e | titlecase }}
+    </button>
+  }
+</div>
+
+@if (pedidosVisibles().length > 0) {
+  <div class="panel-form">
+    <div class="table-responsive">
+      <table class="table align-middle tabla-amira mb-0">
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Total</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of pedidosVisibles(); track p.id) {
+            <tr>
+              <td>#{{ p.id }}</td>
+              <td>{{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ p.cliente | titlecase }}</td>
+              <td>{{ p.total | currency:'BOB':'Bs. ' }}</td>
+              <td><app-etiqueta-estado [estado]="p.estado" /></td>
+              <td>
+                <a class="btn btn-sm btn-amira" [routerLink]="['/pedidos', p.id]">Ver detalle</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+} @else {
+  <div class="panel-form text-center py-5">
+    <h3>No hay pedidos para mostrar</h3>
+    <p>Cuando registres pedidos, aparecerán aquí.</p>
+    <a routerLink="/catalogo" class="btn btn-amira">Ir al catálogo</a>
+  </div>
+}

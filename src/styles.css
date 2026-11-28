@@ -41,3 +41,56 @@ h1, h2, h3, h4, h5 {
   border-color: var(--amira-dorado);
   box-shadow: 0 0 0 0.2rem rgba(214, 162, 30, 0.25);
 }
+
+/* Contador del menú */
+.navbar-amira .badge {
+  background-color: var(--amira-dorado);
+  color: var(--amira-guindo);
+}
+
+/* Paneles (formularios y listas) */
+.panel-form {
+  background-color: #fbf6ee;
+  border: 1px solid var(--amira-dorado);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+/* Tablas, totales y botones compartidos */
+.tabla-amira {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--amira-guindo);
+}
+
+.total {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: right;
+  margin: 0;
+}
+
+.btn-quitar {
+  color: var(--amira-guindo);
+  border: 1px solid var(--amira-guindo);
+  transition: all 0.25s ease;
+}
+
+.btn-quitar:hover {
+  background-color: var(--amira-guindo);
+  color: var(--amira-dorado);
+}
+
+.btn-filtro {
+  background-color: transparent;
+  color: var(--amira-guindo);
+  border: 2px solid var(--amira-guindo);
+  border-radius: 2rem;
+  transition: all 0.25s ease;
+}
+
+.btn-filtro:hover,
+.btn-filtro.activo {
+  background-color: var(--amira-guindo);
+  color: var(--amira-dorado);
+}

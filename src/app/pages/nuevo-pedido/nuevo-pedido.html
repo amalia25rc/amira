@@ -1,2 +1,77 @@
-<h2>Nuevo pedido</h2>
-<p>Aquí irá el formulario del pedido.</p>
+<h2 class="mb-3">Nuevo pedido</h2>
+
+@if (carrito.items().length === 0) {
+  <div class="panel-form text-center py-5">
+    <h3>Tu pedido está vacío</h3>
+    <p>Elige prendas desde el catálogo para armarlo.</p>
+    <a routerLink="/catalogo" class="btn btn-amira">Ir al catálogo</a>
+  </div>
+} @else {
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="panel-form">
+        <h4>Prendas elegidas</h4>
+
+        <div class="table-responsive">
+          <table class="table align-middle tabla-amira">
+            <thead>
+              <tr>
+                <th>Prenda</th>
+                <th>Talla</th>
+                <th>Cant.</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of carrito.items(); track item.prendaId + '-' + item.talla) {
+                <tr>
+                  <td>{{ item.nombre }}</td>
+                  <td>{{ item.talla }}</td>
+                  <td>{{ item.cantidad }}</td>
+                  <td>{{ item.precio * item.cantidad | currency:'BOB':'Bs. ' }}</td>
+                  <td>
+                    <button type="button" class="btn btn-sm btn-quitar"
+                            (click)="carrito.quitar(item.prendaId, item.talla)">
+                      Quitar
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <p class="total">Total: {{ carrito.total() | currency:'BOB':'Bs. ' }}</p>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <form class="panel-form" [formGroup]="formulario" (ngSubmit)="guardar()" novalidate>
+        <h4>Datos del cliente</h4>
+
+        <div class="mb-3">
+          <label class="form-label" for="cliente">Nombre del cliente</label>
+          <input id="cliente" class="form-control" formControlName="cliente"
+                 [class.is-invalid]="invalido('cliente')">
+          <div class="invalid-feedback">Escribe el nombre del cliente (mínimo 3 letras).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="telefono">Celular</label>
+          <input id="telefono" type="tel" maxlength="8" class="form-control" formControlName="telefono"
+                 [class.is-invalid]="invalido('telefono')">
+          <div class="invalid-feedback">Escribe un celular de 8 dígitos que empiece con 6 o 7.</div>
+        </div>
+
+        @if (error()) {
+          <div class="alert alert-danger">{{ error() }}</div>
+        }
+
+        <button type="submit" class="btn btn-amira w-100" [disabled]="guardando()">
+          Confirmar pedido
+        </button>
+      </form>
+    </div>
+  </div>
+}

@@ -1,1 +1,85 @@
-<p>detalle-pedido works!</p>
+@if (cargando()) {
+  <p class="text-center py-5">Cargando pedido...</p>
+} @else {
+  @if (pedido(); as p) {
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+      <h2 class="mb-0">Pedido #{{ p.id }}</h2>
+      <app-etiqueta-estado [estado]="p.estado" />
+    </div>
+
+    @if (aviso(); as mensaje) {
+      <div class="alert alert-{{ mensaje.tipo }}" role="alert">{{ mensaje.texto }}</div>
+    }
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-8">
+        <div class="panel-form">
+          <h4>Prendas del pedido</h4>
+          <div class="table-responsive">
+            <table class="table align-middle tabla-amira">
+              <thead>
+                <tr>
+                  <th>Prenda</th>
+                  <th>Talla</th>
+                  <th>Cant.</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of p.items; track item.prendaId + '-' + item.talla) {
+                  <tr>
+                    <td>{{ item.nombre }}</td>
+                    <td>{{ item.talla }}</td>
+                    <td>{{ item.cantidad }}</td>
+                    <td>{{ item.precio * item.cantidad | currency:'BOB':'Bs. ' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="total">Total: {{ p.total | currency:'BOB':'Bs. ' }}</p>
+        </div>
+      </div>
+
+      <div class="col-12 col-lg-4">
+        <div class="panel-form">
+          <h4>Datos del pedido</h4>
+          <p class="mb-1"><strong>Fecha:</strong> {{ p.fecha | date:'dd/MM/yyyy HH:mm' }}</p>
+          <p class="mb-1"><strong>Cliente:</strong> {{ p.cliente | titlecase }}</p>
+          <p class="mb-3"><strong>Celular:</strong> {{ p.telefono }}</p>
+
+          @if (p.estado === 'pendiente') {
+            @if (confirmando()) {
+              <div class="alert alert-warning">
+                ¿Seguro que quieres cancelar este pedido? Las unidades volverán al stock.
+                <div class="d-flex gap-2 mt-2">
+                  <button type="button" class="btn btn-sm btn-danger"
+                          [disabled]="procesando()" (click)="cancelar()">Sí, cancelar</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary"
+                          (click)="confirmando.set(false)">No</button>
+                </div>
+              </div>
+            } @else {
+              <div class="d-grid gap-2">
+                <button type="button" class="btn btn-amira"
+                        [disabled]="procesando()" (click)="entregar()">Marcar como entregado</button>
+                <button type="button" class="btn btn-quitar"
+                        [disabled]="procesando()" (click)="confirmando.set(true)">Cancelar pedido</button>
+              </div>
+            }
+          } @else {
+            <p class="small mb-0">Este pedido ya está {{ p.estado }} y no se puede modificar.</p>
+          }
+
+          <a routerLink="/pedidos" class="btn btn-sm btn-filtro mt-3">← Volver al historial</a>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="panel-form text-center py-5">
+      <h3>Pedido no encontrado</h3>
+      <p>El pedido que buscas no existe.</p>
+      <a routerLink="/pedidos" class="btn btn-amira">Volver al historial</a>
+    </div>
+  }
+}

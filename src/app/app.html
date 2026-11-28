@@ -11,9 +11,17 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/catalogo" routerLinkActive="activo" (click)="cerrarMenu()">Catálogo</a>
         </li>
+        
         <li class="nav-item">
-          <a class="nav-link" routerLink="/nuevo-pedido" routerLinkActive="activo" (click)="cerrarMenu()">Nuevo pedido</a>
+          <a class="nav-link" routerLink="/nuevo-pedido" routerLinkActive="activo" (click)="cerrarMenu()">
+            Nuevo pedido
+            @if (carrito.totalUnidades() > 0) {
+              <span class="badge rounded-pill ms-1">{{ carrito.totalUnidades() }}</span>
+            }
+          </a>
         </li>
+
+
         <li class="nav-item">
           <a class="nav-link" routerLink="/pedidos" routerLinkActive="activo" (click)="cerrarMenu()">Pedidos</a>
         </li>

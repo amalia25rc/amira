@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
+import { Carrito } from './services/carrito';
 
 @Component({
   selector: 'app-root',
@@ -8,6 +9,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
+  carrito = inject(Carrito);
   menuAbierto = false;
   anio = new Date().getFullYear();
 

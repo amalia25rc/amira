@@ -1,0 +1,22 @@
+.resumen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  background-color: #fbf6ee;
+  border: 1px solid var(--amira-dorado);
+  border-radius: 1rem;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resumen:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(69, 8, 9, 0.2);
+}
+
+.resumen-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
