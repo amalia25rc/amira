@@ -73,6 +73,13 @@ export class Tienda {
     await this.pedir('prendas', 'readwrite', a => a.put(prenda));
   }
 
+  async crearPrenda(datos: Omit<Prenda, 'id'>): Promise<void> {
+    await this.iniciar();
+    const prendas = await this.pedir<Prenda[]>('prendas', 'readonly', a => a.getAll());
+    const nuevoId = prendas.length > 0 ? Math.max(...prendas.map(p => p.id)) + 1 : 1;
+    await this.pedir('prendas', 'readwrite', a => a.add({ ...datos, id: nuevoId }));
+  }
+
   // ---------- Pedidos ----------
   async listarPedidos(): Promise<Pedido[]> {
     await this.iniciar();

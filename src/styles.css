@@ -35,3 +35,9 @@ h1, h2, h3, h4, h5 {
   transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(69, 8, 9, 0.25);
 }
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--amira-dorado);
+  box-shadow: 0 0 0 0.2rem rgba(214, 162, 30, 0.25);
+}

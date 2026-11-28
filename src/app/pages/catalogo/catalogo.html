@@ -1,13 +1,70 @@
-<section class="hero-amira text-center">
+<section class="hero-amira text-center mb-4">
   <h1>Elegancia que se nota</h1>
   <p class="mb-0">Descubre la nueva colección AMIRA</p>
 </section>
 
-<h2 class="mt-4">Catálogo</h2>
-<p>Prendas guardadas en IndexedDB: {{ prendas().length }}</p>
+@if (aviso(); as mensaje) {
+  <div class="alert alert-{{ mensaje.tipo }} alert-dismissible" role="alert">
+    {{ mensaje.texto }}
+    @if (carrito.totalUnidades() > 0) {
+      <a routerLink="/nuevo-pedido" class="alert-link ms-2">Ver mi pedido ({{ carrito.totalUnidades() }})</a>
+    }
+    <button type="button" class="btn-close" aria-label="Cerrar" (click)="cerrarAviso()"></button>
+  </div>
+}
 
-<ul>
-  @for (prenda of prendas(); track prenda.id) {
-    <li>{{ prenda.nombre }}: {{ prenda.precio }} Bs. ({{ prenda.stock }} en stock)</li>
+<div class="panel-filtros mb-4">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-md-5">
+      <label class="form-label" for="buscar">Buscar</label>
+      <input #buscar id="buscar" type="search" class="form-control"
+             placeholder="Ej: blusa, vestido, camel..."
+             (input)="busqueda.set(buscar.value)">
+    </div>
+
+    <div class="col-8 col-md-4">
+      <label class="form-label" for="orden">Ordenar por</label>
+      <select #ordenar id="orden" class="form-select" (change)="orden.set(ordenar.value)">
+        <option value="nombre">Nombre (A-Z)</option>
+        <option value="precio-menor">Precio: menor a mayor</option>
+        <option value="precio-mayor">Precio: mayor a menor</option>
+      </select>
+    </div>
+
+    <div class="col-4 col-md-3">
+      <button type="button" class="btn btn-filtro w-100"
+              [class.activo]="soloFavoritos()"
+              (click)="soloFavoritos.set(!soloFavoritos())">
+        ♥ Favoritos
+      </button>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mt-3">
+    @for (c of categorias(); track c) {
+      <button type="button" class="btn btn-sm btn-filtro"
+              [class.activo]="categoria() === c"
+              (click)="categoria.set(c)">
+        {{ c }}
+      </button>
+    }
+  </div>
+</div>
+
+<h2 class="mb-3">Catálogo <small class="fs-6">({{ prendasVisibles().length }} prendas)</small></h2>
+
+<div class="row g-4">
+  @for (prenda of prendasVisibles(); track prenda.id) {
+    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <app-tarjeta-prenda
+        [prenda]="prenda"
+        (agregar)="agregarAlPedido($event)"
+        (alternarFavorito)="alternarFavorito($event)" />
+    </div>
+  } @empty {
+    <div class="col-12 text-center py-5">
+      <h3>No encontramos prendas</h3>
+      <p>Prueba con otra búsqueda o cambia los filtros.</p>
+    </div>
   }
-</ul>
+</div>

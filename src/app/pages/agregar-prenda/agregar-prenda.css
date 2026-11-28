@@ -1,0 +1,12 @@
+.panel-form {
+  background-color: #fbf6ee;
+  border: 1px solid var(--amira-dorado);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.vista-previa {
+  max-height: 200px;
+  border-radius: 0.75rem;
+  border: 2px solid var(--amira-dorado);
+}

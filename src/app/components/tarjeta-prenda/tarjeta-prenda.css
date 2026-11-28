@@ -1,0 +1,85 @@
+.tarjeta {
+  border: 1px solid var(--amira-dorado);
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: #fbf6ee;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(69, 8, 9, 0.25);
+}
+
+.contenedor-img {
+  position: relative;
+}
+
+.tarjeta-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  display: block;
+}
+
+.sin-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--amira-guindo), #6b1214);
+  color: var(--amira-dorado);
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 6px;
+  font-size: 1.5rem;
+}
+
+.etiqueta {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.etiqueta-agotado {
+  background-color: var(--amira-guindo);
+  color: var(--amira-camel);
+}
+
+.etiqueta-ultimas {
+  background-color: var(--amira-dorado);
+  color: var(--amira-guindo);
+}
+
+.corazon {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--amira-guindo);
+  font-size: 1.3rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.corazon:hover {
+  transform: scale(1.15);
+}
+
+.categoria {
+  color: var(--amira-guindo);
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+.precio {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
