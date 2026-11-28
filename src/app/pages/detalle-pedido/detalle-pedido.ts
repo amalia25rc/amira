@@ -72,4 +72,5 @@ export class DetallePedido implements OnInit {
       this.procesando.set(false);
     }
   }
+
 }
